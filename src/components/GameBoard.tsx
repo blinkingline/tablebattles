@@ -34,19 +34,19 @@ export default function GameBoard({ state, dispatch }: Props) {
         <div
           className="rounded-xl p-8 max-w-md w-full text-center"
           style={{
-            background: 'rgba(255,255,255,0.05)',
+            background: 'rgba(251,246,233,0.9)',
             border: '2px solid rgba(201,168,76,0.4)',
           }}
         >
           <div className="text-5xl mb-4">⚔️</div>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: '#c9a84c' }}>Battle Concluded</h2>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: '#8a6a10' }}>Battle Concluded</h2>
           {state.winner !== undefined && (
-            <p className="text-xl font-semibold mb-2" style={{ color: '#e8e0d0' }}>
+            <p className="text-xl font-semibold mb-2" style={{ color: '#26332b' }}>
               {state.players[state.winner].factionName} wins!
             </p>
           )}
           {state.winReason && (
-            <p className="mb-6" style={{ color: '#9a8c7e' }}>{state.winReason}</p>
+            <p className="mb-6" style={{ color: '#5b6860' }}>{state.winReason}</p>
           )}
           <button
             onClick={() => dispatch({ type: 'RESTART' })}
@@ -54,7 +54,7 @@ export default function GameBoard({ state, dispatch }: Props) {
             style={{
               background: 'rgba(201,168,76,0.2)',
               border: '1px solid rgba(201,168,76,0.6)',
-              color: '#c9a84c',
+              color: '#8a6a10',
             }}
           >
             Play Again
@@ -65,7 +65,7 @@ export default function GameBoard({ state, dispatch }: Props) {
             style={{
               background: 'transparent',
               border: '1px solid rgba(201,168,76,0.4)',
-              color: '#9a8c7e',
+              color: '#5b6860',
             }}
           >
             ← Back to Games Hub
@@ -76,10 +76,10 @@ export default function GameBoard({ state, dispatch }: Props) {
         <div className="mt-4 max-w-md w-full">
           <div
             className="rounded-lg p-3 max-h-48 overflow-y-auto"
-            style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)' }}
+            style={{ background: 'rgba(255,255,255,0.65)', border: '1px solid rgba(38,51,43,0.25)' }}
           >
             {[...state.log].reverse().map((entry, i) => (
-              <div key={i} className="text-xs mb-0.5" style={{ color: i === 0 ? '#c9a84c' : '#9a8c7e' }}>
+              <div key={i} className="text-xs mb-0.5" style={{ color: i === 0 ? '#8a6a10' : '#5b6860' }}>
                 {entry}
               </div>
             ))}
@@ -95,8 +95,8 @@ export default function GameBoard({ state, dispatch }: Props) {
       <div
         className="flex-1 overflow-auto"
         style={{
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
-          background: 'rgba(0,0,0,0.15)',
+          borderBottom: '1px solid rgba(38,51,43,0.25)',
+          background: 'rgba(255,255,255,0.65)',
         }}
       >
         <PlayerArea
@@ -111,18 +111,18 @@ export default function GameBoard({ state, dispatch }: Props) {
       <div
         className="px-4 py-2 flex items-center justify-between gap-4"
         style={{
-          background: 'rgba(0,0,0,0.35)',
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-          borderBottom: '1px solid rgba(255,255,255,0.06)',
+          background: 'rgba(255,255,255,0.65)',
+          borderTop: '1px solid rgba(38,51,43,0.25)',
+          borderBottom: '1px solid rgba(38,51,43,0.25)',
           minHeight: '56px',
         }}
       >
         {/* Scenario + phase */}
         <div>
-          <div className="text-xs font-mono" style={{ color: '#6b5d52' }}>
+          <div className="text-xs font-mono" style={{ color: '#7b867d' }}>
             {scenario?.scenarioNumber} · {scenario?.name}
           </div>
-          <div className="text-sm font-semibold" style={{ color: '#c9a84c' }}>
+          <div className="text-sm font-semibold" style={{ color: '#8a6a10' }}>
             {phaseLabel(state)}
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function GameBoard({ state, dispatch }: Props) {
             <div
               key={i}
               className="text-xs truncate"
-              style={{ color: i === arr.length - 1 ? '#e8e0d0' : '#6b5d52' }}
+              style={{ color: i === arr.length - 1 ? '#26332b' : '#7b867d' }}
             >
               {entry}
             </div>
@@ -144,7 +144,7 @@ export default function GameBoard({ state, dispatch }: Props) {
       {/* Bottom player (active perspective) */}
       <div
         className="flex-1 overflow-auto"
-        style={{ background: 'rgba(255,255,255,0.02)' }}
+        style={{ background: 'rgba(251,246,233,0.9)' }}
       >
         <PlayerArea
           state={state}

@@ -117,7 +117,7 @@ function selectionErrorFor(
 
 const WING_COLORS: Record<string, string> = {
   Red: '#c0392b',
-  Pink: '#d4809e',
+  Pink: '#b03a68',
   Blue: '#2980b9',
   DkBlue: '#1a4a7a',
 };
@@ -213,12 +213,12 @@ export default function FormationCardDisplay({
 
   const cardOpacity = isDead ? 0.35 : inReserve ? 0.55 : 1;
   const cardBorder = canReceiveDice
-    ? '2px solid #c9a84c'
+    ? '2px solid #8a6a10'
     : isReactionTarget
     ? '2px solid #4a9c5e'
     : canTakeAction
     ? '2px solid rgba(201,168,76,0.8)'
-    : '1px solid rgba(255,255,255,0.1)';
+    : '1px solid rgba(38,51,43,0.1)';
   const cardGlow = (canTakeAction || canReceiveDice || isReactionTarget)
     ? canReceiveDice
       ? '0 0 12px rgba(201,168,76,0.5)'
@@ -288,11 +288,11 @@ export default function FormationCardDisplay({
         {/* ── Header ── */}
         <div className="flex items-start justify-between gap-1 mb-1">
           <div className="flex items-center gap-1 flex-wrap min-w-0">
-            <span className="font-bold leading-tight" style={{ color: '#e8e0d0', fontSize: '0.8rem' }}>
+            <span className="font-bold leading-tight" style={{ color: '#26332b', fontSize: '0.8rem' }}>
               {card.name}
             </span>
             {card.isStarred && (
-              <span style={{ color: '#c9a84c', fontSize: '0.75rem' }} title="Starred — 2 Morale on rout">★</span>
+              <span style={{ color: '#8a6a10', fontSize: '0.75rem' }} title="Starred — 2 Morale on rout">★</span>
             )}
           </div>
           <span className="font-mono shrink-0 mt-px" style={{ color: wingColor, fontSize: '0.65rem' }}>
@@ -303,17 +303,17 @@ export default function FormationCardDisplay({
         {/* ── Status ── */}
         {(isDead || inReserve) && (
           <div className="mb-1 text-xs font-bold">
-            {isRouted && <span style={{ color: '#e05c5c' }}>ROUTED</span>}
-            {isRetired && <span style={{ color: '#9a8c7e' }}>RETIRED</span>}
-            {hasPursued && <span style={{ color: '#9a8c7e' }}>PURSUED</span>}
-            {inReserve && !isDead && <span style={{ color: '#6b9ebc' }}>IN RESERVE</span>}
+            {isRouted && <span style={{ color: '#b8322a' }}>ROUTED</span>}
+            {isRetired && <span style={{ color: '#5b6860' }}>RETIRED</span>}
+            {hasPursued && <span style={{ color: '#5b6860' }}>PURSUED</span>}
+            {inReserve && !isDead && <span style={{ color: '#2a6a96' }}>IN RESERVE</span>}
           </div>
         )}
 
         {/* ── Strength / Fog counters ── */}
         {card.specialRuleId === 'the-fog' ? (
           <div className="flex items-center gap-1 mb-1">
-            <span style={{ color: '#9a8c7e', fontSize: '0.65rem' }}>Fog:</span>
+            <span style={{ color: '#5b6860', fontSize: '0.65rem' }}>Fog:</span>
             <div className="flex gap-0.5">
               {Array.from({ length: 3 }).map((_, i) => (
                 <div
@@ -321,7 +321,7 @@ export default function FormationCardDisplay({
                   className="w-2.5 h-2.5 rounded-sm"
                   style={
                     i < formation.cubesOnCard
-                      ? { background: '#c9a84c' }
+                      ? { background: '#8a6a10' }
                       : { background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.3)' }
                   }
                 />
@@ -330,7 +330,7 @@ export default function FormationCardDisplay({
           </div>
         ) : card.isSpecial ? (
           <div className="flex items-center gap-1 mb-1">
-            <span style={{ color: '#9a8c7e', fontSize: '0.65rem' }}>
+            <span style={{ color: '#5b6860', fontSize: '0.65rem' }}>
               Sp.{card.specialMax === 1 ? 'I' : card.specialMax === 2 ? 'II' : 'III'}
             </span>
             <div className="flex gap-0.5">
@@ -340,7 +340,7 @@ export default function FormationCardDisplay({
                   className="w-2.5 h-2.5 rounded-sm"
                   style={
                     i < formation.cubesOnCard
-                      ? { background: '#c9a84c' }
+                      ? { background: '#8a6a10' }
                       : { background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.3)' }
                   }
                 />
@@ -354,12 +354,12 @@ export default function FormationCardDisplay({
                 key={i}
                 className="w-2.5 h-2.5 rounded-sm"
                 style={{
-                  background: i < formation.unitsRemaining ? '#8eb8d0' : 'rgba(255,255,255,0.08)',
-                  border: '1px solid rgba(255,255,255,0.12)',
+                  background: i < formation.unitsRemaining ? '#2a6a96' : 'rgba(38,51,43,0.08)',
+                  border: '1px solid rgba(38,51,43,0.25)',
                 }}
               />
             ))}
-            <span className="ml-0.5" style={{ color: '#9a8c7e', fontSize: '0.65rem' }}>
+            <span className="ml-0.5" style={{ color: '#5b6860', fontSize: '0.65rem' }}>
               {formation.unitsRemaining}/{card.strength}
             </span>
           </div>
@@ -368,8 +368,8 @@ export default function FormationCardDisplay({
         {/* ── Dice area ── */}
         {!card.noDice && (
           <div className="mb-1 flex items-center gap-1">
-            <span style={{ color: '#9a8c7e', fontSize: '0.65rem' }}>Dice area:</span>
-            <span style={{ color: '#c9a84c', fontSize: '0.7rem', fontWeight: 600 }}>{diceAreaLabel(card)}</span>
+            <span style={{ color: '#5b6860', fontSize: '0.65rem' }}>Dice area:</span>
+            <span style={{ color: '#8a6a10', fontSize: '0.7rem', fontWeight: 600 }}>{diceAreaLabel(card)}</span>
           </div>
         )}
 
@@ -386,9 +386,9 @@ export default function FormationCardDisplay({
                     onClick={(e) => { e.stopPropagation(); handleDieOnCardClick(i); }}
                     className="w-6 h-6 rounded font-bold flex items-center justify-center"
                     style={{
-                      background: isReturnable ? 'rgba(201,168,76,0.25)' : 'rgba(255,255,255,0.1)',
-                      border: isReturnable ? '1px solid rgba(201,168,76,0.6)' : '1px solid rgba(255,255,255,0.25)',
-                      color: isReturnable ? '#c9a84c' : '#9a8c7e',
+                      background: isReturnable ? 'rgba(201,168,76,0.25)' : 'rgba(38,51,43,0.1)',
+                      border: isReturnable ? '1px solid rgba(201,168,76,0.6)' : '1px solid rgba(38,51,43,0.25)',
+                      color: isReturnable ? '#8a6a10' : '#5b6860',
                       fontSize: '0.75rem',
                       cursor: isReturnable ? 'pointer' : 'default',
                     }}
@@ -403,10 +403,10 @@ export default function FormationCardDisplay({
                     key={i}
                     className="w-6 h-6 rounded flex items-center justify-center"
                     style={{
-                      background: canReceiveDice ? 'rgba(201,168,76,0.12)' : 'rgba(255,255,255,0.04)',
+                      background: canReceiveDice ? 'rgba(201,168,76,0.12)' : 'rgba(38,51,43,0.04)',
                       border: canReceiveDice
                         ? '1px dashed rgba(201,168,76,0.5)'
-                        : '1px dashed rgba(255,255,255,0.12)',
+                        : '1px dashed rgba(38,51,43,0.12)',
                     }}
                   />
                 ))
@@ -421,13 +421,13 @@ export default function FormationCardDisplay({
 
         {/* ── Special rule text ── */}
         {card.specialRuleText && (
-          <div className="mb-1.5 italic leading-snug" style={{ color: '#7a9ea8', fontSize: '0.6rem' }}>
+          <div className="mb-1.5 italic leading-snug" style={{ color: '#2a6a96', fontSize: '0.6rem' }}>
             {card.specialRuleText}
           </div>
         )}
 
         {/* ── Divider ── */}
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', marginBottom: '5px' }} />
+        <div style={{ borderTop: '1px solid rgba(38,51,43,0.25)', marginBottom: '5px' }} />
 
         {/* ── Actions (always shown) ── */}
         <div className="flex flex-col gap-1">
@@ -453,9 +453,9 @@ export default function FormationCardDisplay({
             if (canClickAction) {
               bg = 'rgba(201,168,76,0.14)';
               border = '1px solid rgba(201,168,76,0.45)';
-              typeColor = '#d4a840';
-              detailColor = '#a89060';
-              descColor = '#b09860';
+              typeColor = '#8a5a10';
+              detailColor = '#8a5a10';
+              descColor = '#8a5a10';
             } else if (canClickReaction) {
               bg = 'rgba(74,156,94,0.18)';
               border = '1px solid rgba(74,156,94,0.5)';
@@ -466,21 +466,21 @@ export default function FormationCardDisplay({
               // Null action: has dice but requirement not met — clickable to discard dice
               bg = 'rgba(140,90,40,0.18)';
               border = '1px solid rgba(160,110,50,0.45)';
-              typeColor = '#b08040';
-              detailColor = '#806030';
-              descColor = '#806030';
+              typeColor = '#8a5a10';
+              detailColor = '#6a4a10';
+              descColor = '#6a4a10';
             } else if (!isActiveType) {
               bg = 'rgba(40,65,90,0.25)';
               border = '1px solid rgba(60,90,120,0.3)';
               typeColor = '#5a80a0';
-              detailColor = '#4a6070';
-              descColor = '#4a6070';
+              detailColor = '#46606e';
+              descColor = '#46606e';
             } else {
               bg = 'rgba(40,40,40,0.3)';
               border = '1px solid rgba(80,80,80,0.2)';
               typeColor = '#604840';
-              detailColor = '#504038';
-              descColor = '#504038';
+              detailColor = '#33423a';
+              descColor = '#33423a';
             }
 
             const reqLabel = action.requirement ? ` [${action.requirement}]` : '';
@@ -537,13 +537,13 @@ export default function FormationCardDisplay({
                     </span>
                   )}
                   {canNullAction && (
-                    <span style={{ color: '#b08040', fontSize: '0.6rem', fontStyle: 'italic' }}>
+                    <span style={{ color: '#8a5a10', fontSize: '0.6rem', fontStyle: 'italic' }}>
                       (null — clears dice)
                     </span>
                   )}
                 </div>
                 {targetLine && (
-                  <div style={{ color: '#7aaccc', fontSize: '0.6rem', marginTop: '1px' }}>
+                  <div style={{ color: '#2a6a96', fontSize: '0.6rem', marginTop: '1px' }}>
                     {targetLine}
                   </div>
                 )}
@@ -572,8 +572,8 @@ export default function FormationCardDisplay({
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(100,80,140,0.18)'; }}
               title="Voluntarily retire this formation — releases any formations in reserve behind it"
             >
-              <span style={{ color: '#a080d0', fontSize: '0.68rem', fontWeight: 700 }}>Retire</span>
-              <div style={{ color: '#7060a0', fontSize: '0.6rem', marginTop: '1px' }}>
+              <span style={{ color: '#5a3f96', fontSize: '0.68rem', fontWeight: 700 }}>Retire</span>
+              <div style={{ color: '#5a3f96', fontSize: '0.6rem', marginTop: '1px' }}>
                 Leave play voluntarily — releases reserve
               </div>
             </button>

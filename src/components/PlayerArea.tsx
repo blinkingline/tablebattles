@@ -68,7 +68,7 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
         <div className="flex items-center gap-2">
           <span
             className="font-bold text-sm"
-            style={{ color: isCurrentPlayer ? '#c9a84c' : '#9a8c7e' }}
+            style={{ color: isCurrentPlayer ? '#8a6a10' : '#5b6860' }}
           >
             {player.factionName}
             {isCurrentPlayer && <span className="ml-2 text-xs">(Active)</span>}
@@ -91,7 +91,7 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
               style={{
                 background: hasAnyAction ? 'rgba(100,100,180,0.15)' : 'rgba(180,80,80,0.15)',
                 border: hasAnyAction ? '1px solid rgba(100,100,180,0.4)' : '1px solid rgba(180,80,80,0.4)',
-                color: hasAnyAction ? '#8080cc' : '#e88',
+                color: hasAnyAction ? '#2a6a96' : '#b8322a',
               }}
             >
               {hasAnyAction ? 'Pass Action → Roll Phase' : 'No Action → Roll Phase'}
@@ -106,7 +106,7 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
                   return c.actions[r.actionIndex]?.voluntary === true;
                 });
                 return (
-                  <div className="text-xs font-bold" style={{ color: '#e8a030' }}>
+                  <div className="text-xs font-bold" style={{ color: '#8a5a10' }}>
                     {state.players[pendingAction!.actingPlayerIndex].factionName} attacks!{' '}
                     {allVoluntary ? 'React (optional):' : 'You must react:'}
                   </div>
@@ -122,7 +122,7 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
                   style={{
                     background: 'rgba(100,100,100,0.15)',
                     border: '1px solid rgba(100,100,100,0.4)',
-                    color: '#9a8c7e',
+                    color: '#5b6860',
                   }}
                 >
                   No Reaction
@@ -135,7 +135,7 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
           {isRollPhase && isCurrentPlayer && player.dicePool.length > 0 && (
             <div className="flex flex-col gap-1">
               <div className="flex flex-wrap gap-1 items-center">
-                <span className="text-xs" style={{ color: '#9a8c7e' }}>
+                <span className="text-xs" style={{ color: '#5b6860' }}>
                   Pool (click to select):
                 </span>
                 {player.dicePool.map((val, i) => {
@@ -146,9 +146,9 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
                       onClick={() => handleDieClick(i)}
                       className="w-8 h-8 rounded text-sm font-bold flex items-center justify-center transition-all"
                       style={{
-                        background: isSelected ? 'rgba(201,168,76,0.4)' : 'rgba(255,255,255,0.1)',
-                        border: isSelected ? '2px solid #c9a84c' : '1px solid rgba(255,255,255,0.2)',
-                        color: '#e8e0d0',
+                        background: isSelected ? 'rgba(201,168,76,0.4)' : 'rgba(38,51,43,0.1)',
+                        border: isSelected ? '2px solid #8a6a10' : '1px solid rgba(38,51,43,0.2)',
+                        color: '#26332b',
                       }}
                       title={isSelected ? `Deselect ${val}` : `Select ${val}`}
                     >
@@ -157,13 +157,13 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
                   );
                 })}
                 {selectedDieIndices.length > 0 && (
-                  <span className="text-xs" style={{ color: '#c9a84c' }}>
+                  <span className="text-xs" style={{ color: '#8a6a10' }}>
                     → click a formation to assign ({selectedDieIndices.length} selected)
                   </span>
                 )}
               </div>
               {assignError && (
-                <div className="text-xs px-2 py-1 rounded" style={{ color: '#e05c5c', background: 'rgba(224,92,92,0.1)', border: '1px solid rgba(224,92,92,0.3)' }}>
+                <div className="text-xs px-2 py-1 rounded" style={{ color: '#b8322a', background: 'rgba(224,92,92,0.1)', border: '1px solid rgba(224,92,92,0.3)' }}>
                   {assignError}
                 </div>
               )}
@@ -174,7 +174,7 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
 
       {/* Skipped action notice — shown to the reactor during their roll phase */}
       {isActive && isRollPhase && isCurrentPlayer && state.skippedPlayerIndex === playerIndex && (
-        <div className="text-xs italic px-2 py-1 rounded" style={{ color: '#9a8c7e', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="text-xs italic px-2 py-1 rounded" style={{ color: '#5b6860', background: 'rgba(251,246,233,0.9)', border: '1px solid rgba(38,51,43,0.25)' }}>
           No action this turn — you reacted during your opponent's last turn.
         </div>
       )}

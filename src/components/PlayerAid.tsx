@@ -112,7 +112,7 @@ export default function PlayerAid() {
         style={{
           background: 'rgba(201,168,76,0.2)',
           border: '1px solid rgba(201,168,76,0.5)',
-          color: '#c9a84c',
+          color: '#8a6a10',
           boxShadow: '0 2px 8px rgba(0,0,0,0.4)',
         }}
         onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(201,168,76,0.35)'; }}
@@ -126,7 +126,7 @@ export default function PlayerAid() {
       {open && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: 'rgba(0,0,0,0.75)' }}
+          style={{ background: 'rgba(255,255,255,0.65)' }}
           onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
         >
           <div
@@ -140,20 +140,20 @@ export default function PlayerAid() {
             {/* Header */}
             <div
               className="flex items-center justify-between px-5 py-3 shrink-0"
-              style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}
+              style={{ borderBottom: '1px solid rgba(38,51,43,0.25)' }}
             >
               <div>
-                <span className="font-bold text-base" style={{ color: '#c9a84c', fontFamily: 'Georgia, serif' }}>
+                <span className="font-bold text-base" style={{ color: '#8a6a10', fontFamily: 'Georgia, serif' }}>
                   Table Battles — Player Aid
                 </span>
-                <span className="ml-2 text-xs" style={{ color: '#6b5d52' }}>2nd Edition · Amabel Holland</span>
+                <span className="ml-2 text-xs" style={{ color: '#7b867d' }}>2nd Edition · Amabel Holland</span>
               </div>
               <button
                 onClick={() => setOpen(false)}
                 className="text-lg font-bold leading-none px-2 py-0.5 rounded transition-all"
-                style={{ color: '#9a8c7e' }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#e8e0d0'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#9a8c7e'; }}
+                style={{ color: '#5b6860' }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#26332b'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#5b6860'; }}
               >
                 ×
               </button>
@@ -165,13 +165,13 @@ export default function PlayerAid() {
                 <div key={section.title}>
                   <div
                     className="text-xs font-bold uppercase tracking-wider mb-1.5"
-                    style={{ color: '#c9a84c' }}
+                    style={{ color: '#8a6a10' }}
                   >
                     {section.title}
                   </div>
                   <div className="flex flex-col gap-1">
                     {section.content.map((line, i) => (
-                      <p key={i} className="text-xs leading-relaxed" style={{ color: '#b8a898' }}>
+                      <p key={i} className="text-xs leading-relaxed" style={{ color: '#5b6860' }}>
                         {line}
                       </p>
                     ))}

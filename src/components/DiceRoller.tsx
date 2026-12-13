@@ -37,7 +37,7 @@ export default function DiceRoller({ state, playerIndex, dispatch, isActive }: P
           style={{
             background: 'rgba(201,168,76,0.2)',
             border: '1px solid rgba(201,168,76,0.6)',
-            color: '#c9a84c',
+            color: '#8a6a10',
           }}
           onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(201,168,76,0.35)'; }}
           onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(201,168,76,0.2)'; }}
@@ -54,7 +54,7 @@ export default function DiceRoller({ state, playerIndex, dispatch, isActive }: P
           style={{
             background: 'rgba(180,80,80,0.15)',
             border: '1px solid rgba(180,80,80,0.4)',
-            color: '#e88',
+            color: '#b8322a',
           }}
           onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(180,80,80,0.3)'; }}
           onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(180,80,80,0.15)'; }}
