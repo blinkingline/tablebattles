@@ -3,3 +3,5 @@ dist/
 TableBattlesPNP/
 *.local
 .env
+dist-server/
+data/

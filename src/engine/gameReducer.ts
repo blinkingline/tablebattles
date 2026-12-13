@@ -572,6 +572,18 @@ function initializeScenario(scenarioId: string): GameState {
 
 // ── Roll Phase ────────────────────────────────────────────────────────────────
 
+/** Dice still to be rolled this roll phase: 6 minus those locked on cards or spent on special formations. */
+export function rollPoolSize(state: GameState): number {
+  const player = state.players[state.currentPlayerIndex];
+  const onCards = player.formations.reduce((sum, f) => sum + f.diceOnCard.length, 0);
+  const special = player.formations.reduce((sum, f) => (getCard(f.cardId).isSpecial ? sum + f.diceAddedThisRoll.length : sum), 0);
+  return 6 - onCards - special;
+}
+/** The roll button is available only once per roll phase (before any die has been rolled or placed). */
+export function canRollDice(state: GameState): boolean {
+  return state.phase === 'roll-phase' && state.players[state.currentPlayerIndex].dicePool.length === 0 && rollPoolSize(state) > 0;
+}
+
 function handleRollDice(state: GameState): GameState {
   const pi = state.currentPlayerIndex;
   const player = state.players[pi];
@@ -1425,7 +1437,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'SELECT_SCENARIO':
       return initializeScenario(action.scenarioId);
     case 'ROLL_DICE':
-      return handleRollDice(state);
+      return canRollDice(state) ? handleRollDice(state) : state;
     case 'ASSIGN_DICE':
       return handleAssignDice(state, action.diePoolIndices, action.formationId);
     case 'RETURN_DIE':

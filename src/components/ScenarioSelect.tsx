@@ -2,9 +2,13 @@ import { SCENARIOS } from '../data/scenarios';
 
 interface Props {
   onSelect: (scenarioId: string) => void;
+  /** invite-link games: shown instead of the pass-and-play note */
+  note?: string;
+  /** invite-link games: the other player is choosing */
+  waiting?: boolean;
 }
 
-export default function ScenarioSelect({ onSelect }: Props) {
+export default function ScenarioSelect({ onSelect, note, waiting }: Props) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6">
       <div className="max-w-3xl w-full">
@@ -16,10 +20,10 @@ export default function ScenarioSelect({ onSelect }: Props) {
         </p>
 
         <h2 className="text-xl font-semibold mb-4 text-center" style={{ color: '#26332b' }}>
-          Select a Scenario
+          {waiting ? 'Your friend is choosing the scenario…' : 'Select a Scenario'}
         </h2>
 
-        <div className="grid gap-3">
+        <div className="grid gap-3" style={waiting ? { pointerEvents: 'none', opacity: 0.6 } : undefined}>
           {SCENARIOS.map((s) => {
             const verified = ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's36', 's37'].includes(s.id);
             return (
@@ -71,7 +75,7 @@ export default function ScenarioSelect({ onSelect }: Props) {
         </div>
 
         <p className="text-center text-xs mt-6" style={{ color: '#7b867d' }}>
-          Pass-and-play · No AI · Board flips perspective after each Roll Phase
+          {note ?? 'Pass-and-play · No AI · Board flips perspective after each Roll Phase'}
         </p>
       </div>
     </div>

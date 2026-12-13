@@ -1,11 +1,18 @@
 import type { GameState } from '../types';
 import type { GameAction } from '../engine/gameReducer';
 import { SCENARIOS } from '../data/scenarios';
+import type { ReactNode } from 'react';
 import PlayerArea from './PlayerArea';
 
 interface Props {
   state: GameState;
   dispatch: (action: GameAction) => void;
+  /** invite-link game: the seat whose view this is (always shown at the bottom, nobody's board is turned upside down) */
+  viewer?: 0 | 1;
+  /** replaces the Play Again button on the game-over screen */
+  gameOverAction?: ReactNode;
+  /** shown above the board */
+  banner?: ReactNode;
 }
 
 function phaseLabel(state: GameState): string {
@@ -18,12 +25,12 @@ function phaseLabel(state: GameState): string {
   }
 }
 
-export default function GameBoard({ state, dispatch }: Props) {
+export default function GameBoard({ state, dispatch, viewer, gameOverAction, banner }: Props) {
   const scenario = SCENARIOS.find(s => s.id === state.scenarioId);
 
   // The "bottom" player is always the one whose turn it is.
   // During awaiting-reaction, bottom is the DEFENDER (opponent of acting player).
-  const bottomPlayerIndex: 0 | 1 = state.phase === 'awaiting-reaction'
+  const bottomPlayerIndex: 0 | 1 = viewer !== undefined ? viewer : state.phase === 'awaiting-reaction'
     ? (1 - state.pendingAction!.actingPlayerIndex) as 0 | 1
     : state.currentPlayerIndex;
   const topPlayerIndex: 0 | 1 = (1 - bottomPlayerIndex) as 0 | 1;
@@ -48,7 +55,7 @@ export default function GameBoard({ state, dispatch }: Props) {
           {state.winReason && (
             <p className="mb-6" style={{ color: '#5b6860' }}>{state.winReason}</p>
           )}
-          <button
+          {gameOverAction ?? <button
             onClick={() => dispatch({ type: 'RESTART' })}
             className="px-6 py-3 rounded-lg font-semibold transition-all"
             style={{
@@ -58,7 +65,7 @@ export default function GameBoard({ state, dispatch }: Props) {
             }}
           >
             Play Again
-          </button>
+          </button>}
           <button
             onClick={() => { window.location.href = 'https://games.geeb.us' }}
             className="ml-3 px-6 py-3 rounded-lg font-semibold transition-all"
@@ -91,6 +98,7 @@ export default function GameBoard({ state, dispatch }: Props) {
 
   return (
     <div className="min-h-screen flex flex-col" style={{ maxHeight: '100vh', overflow: 'hidden' }}>
+      {banner}
       {/* Top player (opponent perspective) */}
       <div
         className="flex-1 overflow-auto"
@@ -104,6 +112,7 @@ export default function GameBoard({ state, dispatch }: Props) {
           playerIndex={topPlayerIndex}
           dispatch={dispatch}
           isBottom={false}
+          flipped={viewer === undefined}
         />
       </div>
 

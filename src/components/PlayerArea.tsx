@@ -11,9 +11,11 @@ interface Props {
   playerIndex: 0 | 1;
   dispatch: (action: GameAction) => void;
   isBottom: boolean;
+  /** the top player's board is turned upside down (pass-and-play); not in invite-link games */
+  flipped?: boolean;
 }
 
-export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: Props) {
+export default function PlayerArea({ state, playerIndex, dispatch, isBottom, flipped = true }: Props) {
   const [selectedDieIndices, setSelectedDieIndices] = useState<number[]>([]);
   const [assignError, setAssignError] = useState<string | null>(null);
 
@@ -59,7 +61,7 @@ export default function PlayerArea({ state, playerIndex, dispatch, isBottom }: P
     <div
       className="flex flex-col gap-3 p-4"
       style={{
-        transform: isBottom ? undefined : 'rotate(180deg)',
+        transform: isBottom || !flipped ? undefined : 'rotate(180deg)',
         minHeight: '280px',
       }}
     >
