@@ -59,6 +59,17 @@ export default function GameBoard({ state, dispatch }: Props) {
           >
             Play Again
           </button>
+          <button
+            onClick={() => { window.location.href = 'https://games.geeb.us' }}
+            className="ml-3 px-6 py-3 rounded-lg font-semibold transition-all"
+            style={{
+              background: 'transparent',
+              border: '1px solid rgba(201,168,76,0.4)',
+              color: '#9a8c7e',
+            }}
+          >
+            ← Back to Games Hub
+          </button>
         </div>
 
         {/* Final log */}
