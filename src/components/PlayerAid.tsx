@@ -143,7 +143,7 @@ export default function PlayerAid() {
               style={{ borderBottom: '1px solid rgba(38,51,43,0.25)' }}
             >
               <div>
-                <span className="font-bold text-base" style={{ color: '#8a6a10', fontFamily: 'Georgia, serif' }}>
+                <span className="font-bold text-base" style={{ color: '#8a6a10' }}>
                   Table Battles — Player Aid
                 </span>
                 <span className="ml-2 text-xs" style={{ color: '#7b867d' }}>2nd Edition · Amabel Holland</span>

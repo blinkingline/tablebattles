@@ -12,7 +12,7 @@ export default function ScenarioSelect({ onSelect, note, waiting }: Props) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6">
       <div className="max-w-3xl w-full">
-        <h1 className="text-4xl font-bold text-center mb-2" style={{ fontFamily: 'Georgia, serif', color: '#8a6a10' }}>
+        <h1 className="text-4xl font-bold text-center mb-2" style={{ color: '#8a6a10' }}>
           Table Battles
         </h1>
         <p className="text-center text-sm mb-8" style={{ color: '#5b6860' }}>

@@ -35,15 +35,14 @@ export default function App() {
 }
 
 function Menu({ onLocal }: { onLocal: () => void }) {
-  const btn = { background: 'rgba(201,168,76,0.2)', border: '1px solid rgba(201,168,76,0.6)', color: '#8a6a10' };
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 gap-4 text-center">
-      <h1 className="text-4xl font-bold" style={{ fontFamily: 'Georgia, serif', color: '#8a6a10' }}>Table Battles</h1>
+      <h1 className="text-4xl font-bold" style={{ color: '#8a6a10' }}>Table Battles</h1>
       <p className="text-sm" style={{ color: '#5b6860' }}>2nd Edition · by Amabel Holland</p>
       <div className="flex flex-col gap-3 w-full max-w-xs">
-        <button className="px-6 py-3 rounded-lg font-semibold" style={btn} onClick={() => { location.hash = `#/g/${randomRoom()}`; }}>Play a friend (invite link)</button>
-        <button className="px-6 py-3 rounded-lg font-semibold" style={btn} onClick={onLocal}>Pass-and-play (one device)</button>
-        <button className="px-6 py-3 rounded-lg font-semibold" style={{ border: '1px solid rgba(201,168,76,0.4)', color: '#5b6860' }} onClick={() => { window.location.href = 'https://games.geeb.us'; }}>← Back to Games Hub</button>
+        <button className="btn" onClick={() => { location.hash = `#/g/${randomRoom()}`; }}>Play a friend (invite link)</button>
+        <button className="btn" onClick={onLocal}>Pass-and-play (one device)</button>
+        <button className="btn alt" onClick={() => { window.location.href = 'https://games.geeb.us'; }}>← Back to Games Hub</button>
       </div>
       <p className="text-xs" style={{ color: '#7b867d' }}>No computer opponent yet.</p>
     </div>
@@ -76,9 +75,8 @@ function OnlineGame({ room }: { room: string }) {
       </>
     );
   }
-  const btn = { background: 'rgba(201,168,76,0.2)', border: '1px solid rgba(201,168,76,0.6)', color: '#8a6a10' };
   const again = (
-    <button className="px-6 py-3 rounded-lg font-semibold transition-all" style={btn} disabled={o.rematchAsked || !o.present[1 - o.seat]} onClick={o.rematch}>
+    <button className="btn" disabled={o.rematchAsked || !o.present[1 - o.seat]} onClick={o.rematch}>
       {o.rematchAsked ? 'Waiting for friend…' : o.oppRematch ? 'Accept rematch' : 'Rematch'}
     </button>
   );
@@ -88,7 +86,7 @@ function OnlineGame({ room }: { room: string }) {
 function Notice({ text, onMenu }: { text: string; onMenu: () => void }) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-      <h1 className="text-3xl font-bold" style={{ fontFamily: 'Georgia, serif', color: '#8a6a10' }}>Table Battles</h1>
+      <h1 className="text-3xl font-bold" style={{ color: '#8a6a10' }}>Table Battles</h1>
       <p style={{ color: '#5b6860' }}>{text}</p>
       <button className="underline" onClick={onMenu}>Menu</button>
     </div>

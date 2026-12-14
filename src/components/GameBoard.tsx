@@ -57,23 +57,13 @@ export default function GameBoard({ state, dispatch, viewer, gameOverAction, ban
           )}
           {gameOverAction ?? <button
             onClick={() => dispatch({ type: 'RESTART' })}
-            className="px-6 py-3 rounded-lg font-semibold transition-all"
-            style={{
-              background: 'rgba(201,168,76,0.2)',
-              border: '1px solid rgba(201,168,76,0.6)',
-              color: '#8a6a10',
-            }}
+            className="btn"
           >
             Play Again
           </button>}
           <button
             onClick={() => { window.location.href = 'https://games.geeb.us' }}
-            className="ml-3 px-6 py-3 rounded-lg font-semibold transition-all"
-            style={{
-              background: 'transparent',
-              border: '1px solid rgba(201,168,76,0.4)',
-              color: '#5b6860',
-            }}
+            className="btn alt ml-3"
           >
             ← Back to Games Hub
           </button>
