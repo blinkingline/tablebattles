@@ -6,8 +6,8 @@ import ScenarioSelect from './components/ScenarioSelect';
 import GameBoard from './components/GameBoard';
 import PlayerAid from './components/PlayerAid';
 import OnlineBar from './components/OnlineBar';
-import { useOnline } from './online/useOnline';
-import { parseRoomHash } from './vendor/geebkit/client';
+import { HUB, useOnline, type OnlineGame } from './online/useOnline';
+import { logPlayOnBgg, parseRoomHash, playSummary, watchLogged } from './vendor/geebkit/client';
 import { saveToken } from './net';
 
 const randomRoom = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 14).replace(/[^a-z0-9]/g, 'x');
@@ -91,7 +91,23 @@ function OnlineGame({ room }: { room: string }) {
       {o.rematchAsked ? 'Waiting for friend…' : o.oppRematch ? 'Accept rematch' : 'Rematch'}
     </button>
   );
-  return <GameBoard state={s} dispatch={o.act} viewer={o.seat} gameOverAction={again} banner={bar} />;
+  return <GameBoard state={s} dispatch={o.act} viewer={o.seat} gameOverAction={<>{o.account && <LogToBgg o={o} />}{again}</>} banner={bar} />;
+}
+
+/** "Log to BGG" for a finished invite game: the hub records the play when a BGG password is saved; otherwise BGG's form opens. */
+function LogToBgg({ o }: { o: OnlineGame }) {
+  const [msg, setMsg] = useState('');
+  const user = o.next?.user;
+  if (!user) return null;
+  if (user.bgg && o.play?.logged) return <button className="btn alt" disabled>Logged on BGG ✓</button>;
+  if (!user.bgg) return HUB ? <a className="btn alt" href={`${HUB}/#profile`} target="_blank" rel="noopener">Set your BGG name to log plays</a> : null;
+  const go = async () => {
+    const r = await logPlayOnBgg(HUB, user, 'tablebattles', o.room, 230650, playSummary(o.play, "Table Battles, played online. Location: Gee's Game Hub."));
+    setMsg(r.message);
+    if (r.logged) { if (o.play) o.setPlay({ ...o.play, logged: true }); }
+    else watchLogged(HUB, 'tablebattles', o.room, (i) => o.setPlay(i));
+  };
+  return <><button className="btn alt" onClick={go}>{user.bggLogin ? 'Log to BGG' : 'Log on BGG'}</button>{msg && <span className="text-sm">{msg}</span>}</>;
 }
 
 function Notice({ text, onMenu }: { text: string; onMenu: () => void }) {

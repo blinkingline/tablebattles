@@ -4,7 +4,7 @@ import type { GameState } from '../types';
 import { Net, type NetStatus } from '../net';
 import { saveToken } from '../net';
 import type { Meta, S2C, SeatNames } from '../protocol';
-import { fetchNext, type NextInfo } from '../vendor/geebkit/client';
+import { fetchNext, fetchPlay, type NextInfo, type PlayInfo } from '../vendor/geebkit/client';
 
 export const HUB: string = ((import.meta.env?.VITE_HUB_URL as string | undefined) ?? '').replace(/\/$/, '');
 
@@ -19,6 +19,8 @@ export interface OnlineGame {
   account: { name: string } | null;
   meta: Meta | null;
   next: NextInfo | null;
+  play: PlayInfo | null; // the finished game as the hub records it (for the BGG button)
+  setPlay: (p: PlayInfo) => void;
   full: boolean;
   rematchAsked: boolean;
   oppRematch: boolean;
@@ -32,7 +34,7 @@ export interface OnlineGame {
 export function useOnline(room: string): OnlineGame {
   const [g, setG] = useState({
     seat: 0 as 0 | 1, state: null as GameState | null, status: 'connecting' as NetStatus, present: [false, false] as [boolean, boolean], joined: [false, false] as [boolean, boolean],
-    names: [null, null] as SeatNames, account: null as { name: string } | null, meta: null as Meta | null, next: null as NextInfo | null,
+    names: [null, null] as SeatNames, account: null as { name: string } | null, meta: null as Meta | null, next: null as NextInfo | null, play: null as PlayInfo | null,
     full: false, rematchAsked: false, oppRematch: false, error: null as string | null,
   });
   const net = useRef<Net | null>(null);
@@ -55,7 +57,7 @@ export function useOnline(room: string): OnlineGame {
         }
         if ((m.t === 'welcome' || m.t === 'update') && HUB && account) {
           clearTimeout(nextTimer); // the hub hears about the move from the game server a moment after we do
-          nextTimer = window.setTimeout(async () => { const nx = await fetchNext(HUB, 'tablebattles', room); if (nx) patch({ next: nx }); }, 700);
+          nextTimer = window.setTimeout(async () => { const nx = await fetchNext(HUB, 'tablebattles', room); if (nx) patch({ next: nx }); if (m.t === 'update' && m.state.phase === 'game-over') { const pl = await fetchPlay(HUB, 'tablebattles', room); if (pl) patch({ play: pl }); } }, 700);
         }
       },
     });
@@ -66,5 +68,6 @@ export function useOnline(room: string): OnlineGame {
   const act = useCallback((a: GameAction) => net.current?.send({ t: 'act', action: a }), []);
   const rematch = useCallback(() => { net.current?.send({ t: 'rematch' }); setG((x) => ({ ...x, rematchAsked: true })); }, []);
   const takeBack = useCallback(() => net.current?.reconnect(), []);
-  return { room, ...g, act, rematch, takeBack };
+  const setPlay = useCallback((p: PlayInfo) => setG((x) => ({ ...x, play: p })), []);
+  return { room, ...g, act, rematch, takeBack, setPlay };
 }
